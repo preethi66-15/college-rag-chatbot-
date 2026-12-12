@@ -1,5 +1,8 @@
 # CampusRAG — RAG-Based Dataset Chatbot
 
+**Live Demo:** [https://preethiragchatbot.streamlit.app](https://preethiragchatbot.streamlit.app)  
+**GitHub Repository:** [https://github.com/preethi66-15/college-rag-chatbot-](https://github.com/preethi66-15/college-rag-chatbot-)
+
 A production-structured, strictly grounded Retrieval-Augmented Generation (RAG) chatbot built with **Python, Pandas, Sentence Transformers, ChromaDB, Groq (open-weight LLMs), and Streamlit**.
 
 Designed as an end-to-end AI/ML Trainee placement project for **SimplyFI Softech India Pvt. Ltd.**, demonstrating semantic retrieval, persistent vector storage, dataset-isolated indexing, and strict anti-hallucination guardrails.
@@ -128,3 +131,16 @@ pytest -v
 python tests/calibrate_threshold.py
 ```
 See [test_report.md](test_report.md) for full test cases, calibration metrics, and grounding verdicts.
+
+---
+
+## Screenshots
+
+### 1. Initial UI & Dataset Statistics
+![Initial UI and Dataset Statistics](screenshots/01_initial_ui.png)
+
+### 2. Grounded Answer with Retrieved Source Records
+![Grounded Answer and Source Records](screenshots/02_grounded_answer_sources.png)
+
+### 3. Out-of-Dataset Question (Exact Fallback Guardrail)
+![Out-of-Dataset Fallback](screenshots/03_out_of_dataset_fallback.png)
