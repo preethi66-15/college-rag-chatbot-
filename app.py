@@ -17,7 +17,6 @@ from config import (
     DEFAULT_DATASET_PATH,
     FALLBACK_RESPONSE,
     GROQ_API_KEY,
-    SUPPORTED_GROQ_MODELS,
 )
 from ingest import DatasetStats, ingest_dataset
 from rag_pipeline import RAGPipeline, RAGResponse
@@ -268,41 +267,11 @@ def main() -> None:
                         use_container_width=True,
                     )
 
-        st.divider()
-        st.subheader("2. Groq LLM & Retrieval")
-
-        user_api_key = st.text_input(
-            "Groq API Key",
-            value=GROQ_API_KEY,
-            type="password",
-            help="Loaded from .env (GROQ_API_KEY) if present. Required to generate answers.",
-        )
-        pipeline.api_key = user_api_key.strip()
-
-        model_choice = st.selectbox(
-            "Groq Model",
-            options=SUPPORTED_GROQ_MODELS,
-            index=SUPPORTED_GROQ_MODELS.index(DEFAULT_GROQ_MODEL)
-            if DEFAULT_GROQ_MODEL in SUPPORTED_GROQ_MODELS
-            else 0,
-        )
-
-        top_k = st.slider(
-            "Top-K Retrieved Records",
-            min_value=1,
-            max_value=8,
-            value=DEFAULT_TOP_K,
-            step=1,
-        )
-
-        similarity_threshold = st.slider(
-            "Similarity Threshold",
-            min_value=0.0,
-            max_value=0.85,
-            value=DEFAULT_SIMILARITY_THRESHOLD,
-            step=0.05,
-            help="Minimum cosine similarity required to pass records to the LLM. Below this threshold, the exact fallback is returned.",
-        )
+    # Backend configuration loaded from config.py / .env (hidden from frontend UI)
+    pipeline.api_key = GROQ_API_KEY
+    model_choice = DEFAULT_GROQ_MODEL
+    top_k = DEFAULT_TOP_K
+    similarity_threshold = DEFAULT_SIMILARITY_THRESHOLD
 
     # --- Main Chat Interface ---
     st.title("🎓 CampusRAG: Dataset-Grounded Q&A Chatbot")
