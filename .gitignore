@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Vector store persistence (generated at runtime)
+vectorstore/*
+!vectorstore/.gitkeep
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
