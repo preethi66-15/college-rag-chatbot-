@@ -27,7 +27,7 @@ Top-K Retrieval + Calibrated Similarity Threshold Gate
 Strict Grounded Prompt (temperature = 0.0, context-only rules)
      │
      ▼
-Groq Open-Weight LLM (llama-3.3-70b-versatile)
+Groq Open-Weight LLM (openai/gpt-oss-120b)
      │
      ▼
 Post-Generation Grounding Check ──▶ Answer with Record Citations & Source Expanders (Streamlit UI)
@@ -100,7 +100,7 @@ pip install -r requirements.txt
 3. Edit `.env` and set your key:
    ```env
    GROQ_API_KEY=gsk_your_actual_key_here
-   GROQ_MODEL=llama-3.3-70b-versatile
+   GROQ_MODEL=openai/gpt-oss-120b
    EMBEDDING_MODEL=all-MiniLM-L6-v2
    TOP_K=4
    SIMILARITY_THRESHOLD=0.35

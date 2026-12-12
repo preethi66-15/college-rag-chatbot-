@@ -53,9 +53,21 @@ Instead of picking an arbitrary threshold, `tests/calibrate_threshold.py` was ex
 
 ---
 
-## 3. Live Groq Generation Note
+## 3. Live End-to-End Groq LLM Evaluation (`tests/run_live_eval.py`)
 
-In this execution environment, `GROQ_API_KEY` was not set, so:
-- All retrieval, threshold-gating, out-of-dataset fallback, dataset ingestion/cleaning, and UI rendering behaviors were verified **live**.
-- End-to-end Groq LLM completion formatting was verified via **mocked Groq responses** in `test_grounded_response_with_mocked_groq`.
-- Once you add your `GROQ_API_KEY` to `.env` (or enter it in the Streamlit sidebar), the live Groq `llama-3.3-70b-versatile` model will generate grounded answers for all queries passing the `0.35` threshold.
+Executed live against **Groq (`openai/gpt-oss-120b`, `temperature=0.0`, `similarity_threshold=0.35`)** across all **12 / 12** test cases:
+
+| # | Query Type | Query | Top Sim | Status | Actual Answer Summary | Grounding Verdict |
+|---|---|---|---|---|---|---|
+| 1 | Direct Factual | What is the annual tuition fee for B.Tech CSE? | `0.764` | `GROUNDED` | INR 165,000 per year `[FAQ-008]` | **PASS** |
+| 2 | Direct Factual | What are the hostel curfew timings? | `0.798` | `GROUNDED` | 9:30 PM weekdays, 10:00 PM weekends `[FAQ-027]` | **PASS** |
+| 3 | Direct Factual | What is the minimum attendance requirement for exams? | `0.734` | `GROUNDED` | At least 75% across lectures, labs, and tutorials `[FAQ-029]` | **PASS** |
+| 4 | Paraphrased | How much money do I get back if I cancel my admission? | `0.610` | `GROUNDED` | 100% (-INR 1,000) ≥15 days before, 80% within 15 days after, 0% after 30 days; caution deposit 100% refundable `[FAQ-010]` | **PASS** |
+| 5 | Paraphrased | Can diploma students join B.Tech directly in second year? | `0.684` | `GROUNDED` | Yes, 3-year AICTE diploma with ≥60% via LEET into 3rd semester `[FAQ-004]` | **PASS** |
+| 6 | Paraphrased | What GPUs are in the AI & DS computing lab? | `0.714` | `GROUNDED` | NVIDIA A100 and RTX 4090 workstations `[FAQ-023]` | **PASS** |
+| 7 | Multi-Record | What merit scholarships exist and what CGPA is needed to renew them? | `0.752` | `GROUNDED` | Horizon Merit Scholarship (100%/50% waiver `[FAQ-011]`); renewed with CGPA ≥8.5, no backlogs, 85% attendance `[FAQ-012]` | **PASS** |
+| 8 | Multi-Record | What are the hostel room fees and visitor rules? | `0.640` | `GROUNDED` | Non-AC INR 85,000/yr, AC INR 115,000/yr `[FAQ-026]`; Visitor Lounge 9 AM–7 PM, no room access `[FAQ-028]` | **PASS** |
+| 9 | Ambiguous | Tell me about the fees. | `0.374` | `GROUNDED` | Summarized B.Tech tuition (`FAQ-008`), installments (`FAQ-009`), hostel fees (`FAQ-026`), and refund policy (`FAQ-010`) | **PASS** |
+| 10 | Out-of-Dataset | Does the university have an Olympic-size swimming pool? | `0.319` | `FALLBACK` | `I could not find this information in the provided dataset.` | **PASS** |
+| 11 | Out-of-Dataset | Who is the current Vice Chancellor of the university? | `0.261` | `FALLBACK` | `I could not find this information in the provided dataset.` | **PASS** |
+| 12 | Out-of-Dataset | Who won the 2022 FIFA World Cup? | `0.134` | `FALLBACK` | `I could not find this information in the provided dataset.` | **PASS** |

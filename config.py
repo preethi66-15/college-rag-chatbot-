@@ -25,12 +25,13 @@ VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
 
 # Groq LLM configuration (never hardcode API keys)
 GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "").strip()
-DEFAULT_GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+DEFAULT_GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 
 SUPPORTED_GROQ_MODELS: list[str] = [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "qwen/qwen3-32b",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "allam-2-7b",
 ]
 
 # Embedding & Retrieval configuration
@@ -40,7 +41,7 @@ DEFAULT_SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0
 
 # LLM generation parameters (temperature=0.0 for deterministic, grounded output)
 LLM_TEMPERATURE: float = 0.0
-LLM_MAX_TOKENS: int = 512
+LLM_MAX_TOKENS: int = 768
 
 # Exact fallback sentence mandated by assignment requirements
 FALLBACK_RESPONSE: str = "I could not find this information in the provided dataset."
