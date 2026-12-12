@@ -114,18 +114,13 @@ class RAGPipeline:
             raise ValueError("Cannot index an empty list of documents.")
 
         col_name = collection_name_for_hash(dataset_hash)
-        existing_names = [c.name for c in self._chroma_client.list_collections()]
+        if force_reindex:
+            try:
+                self._chroma_client.delete_collection(name=col_name)
+            except Exception:
+                pass
 
-        if col_name in existing_names and not force_reindex:
-            existing_col = self._chroma_client.get_collection(name=col_name)
-            if existing_col.count() == len(records):
-                return col_name, False
-            # Count mismatch -> rebuild safely
-            self._chroma_client.delete_collection(name=col_name)
-        elif col_name in existing_names and force_reindex:
-            self._chroma_client.delete_collection(name=col_name)
-
-        collection = self._chroma_client.create_collection(
+        collection = self._chroma_client.get_or_create_collection(
             name=col_name,
             metadata={
                 "hnsw:space": "cosine",
@@ -134,6 +129,9 @@ class RAGPipeline:
                 "embedding_model": self.embedding_model_name,
             },
         )
+
+        if not force_reindex and collection.count() == len(records):
+            return col_name, False
 
         texts = [rec.text for rec in records]
         embeddings = self.embedder.encode(
@@ -145,7 +143,7 @@ class RAGPipeline:
         batch_size = 100
         for start in range(0, len(records), batch_size):
             batch = records[start : start + batch_size]
-            collection.add(
+            collection.upsert(
                 ids=[rec.doc_id for rec in batch],
                 documents=[rec.text for rec in batch],
                 metadatas=[rec.metadata for rec in batch],
